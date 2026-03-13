@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+
+<h2>Roblox AI Generator</h2>
+
+<input id="prompt" placeholder="Describe your Roblox script">
+<button onclick="generate()">Generate</button>
+
+<pre id="output"></pre>
+
+<script>
+
+const API_KEY = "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"
+
+async function generate(){
+
+let prompt = document.getElementById("prompt").value
+
+let response = await fetch(
+"https://api-inference.huggingface.co/models/deepseek-ai/deepseek-coder-6.7b-instruct",
+{
+method:"POST",
+headers:{
+"Authorization":"Bearer " + API_KEY,
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+inputs:"Write a Roblox Lua script: " + prompt
+})
+})
+
+let data = await response.json()
+
+document.getElementById("output").textContent =
+JSON.stringify(data,null,2)
+
+}
+
+</script>
+
+</body>
+</html>
